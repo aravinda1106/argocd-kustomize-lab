@@ -1,0 +1,37 @@
+namespace: dev
+
+
+
+resources:
+
+- ../../base
+
+- migration-job.yaml
+
+
+
+replicas:
+
+- name: nginx-app
+
+  count: 2
+
+
+
+images:
+
+- name: nginx
+
+  newTag: "1.25"
+
+
+
+configMapGenerator:
+
+- name: app-config
+
+  behavior: merge
+
+  literals:
+
+  - environment=development
